@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Column {
@@ -8,7 +9,7 @@ Column {
   property var widget: null
   property int editingIndex: -1
 
-  readonly property color foreground: widget ? widget.fgColor : Color.foreground
+  readonly property color foreground: widget ? widget.fgColor : Commons.Color.foreground
   readonly property color muted: Util.alpha(foreground, 0.6)
   readonly property string fontFamily: widget ? widget.fontFamily : Style.font.family
   readonly property var profiles: widget ? widget.profiles : []
@@ -149,7 +150,7 @@ Column {
           anchors.verticalCenter: parent.verticalCenter
           text: "\uf013"
           fontSize: Style.font.icon
-          foreground: entry.editing ? Color.accent : panel.muted
+          foreground: entry.editing ? Commons.Color.accent : panel.muted
           tooltipText: panel.tr("profiles.edit")
           onClicked: panel.editingIndex = entry.editing ? -1 : entry.index
         }

@@ -8,6 +8,10 @@ All notable changes to Omaspaces. The format follows [Keep a Changelog](https://
 
 - Checks: `python3 test/run.py` runs unit tests and lint checks, and GitHub Actions runs them on every push and pull request. CI also checks the plugin against the oldest supported Omarchy release and against Omarchy's development branch. See [docs/testing.md](docs/testing.md).
 
+### Fixed
+
+- Works on Qt 6.12 (Omarchy 4.6 and later). Qt 6.12 adds a QtQuick `Color` type that hides Omarchy's `Color`, so the plugin now reads `Commons.Color` and `Commons.Translations` through `import qs.Commons as Commons`. A new lint rule, `qualified-color`, stops a bare `Color` from coming back.
+
 ## [1.3.0] - 2026-11-27
 
 Requires Omarchy 4.5 or later.
