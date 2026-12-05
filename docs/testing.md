@@ -19,7 +19,7 @@ The script finds `test/unit/*.test.*` by file name, so a new test file joins the
 | Check | File | What it proves | What it does not prove |
 | --- | --- | --- | --- |
 | Unit tests | `test/unit/` | The logic in the real QML and JS functions: settings, icon rules, profiles, status text | QML bindings, rendering, Hyprland |
-| QML rules | `test/lint/qml-rules.py` | Plain-text sinks, `Style.duration()`, no ease-in or bounce curves, no Omarchy catalog keys, no hard-coded words | That the text reads well |
+| QML rules | `test/lint/qml-rules.py` | Plain-text sinks, `Style.duration()`, no ease-in or bounce curves, no Omarchy catalog keys, no hard-coded words, `Commons.Color` instead of a bare `Color` | That the text reads well |
 | i18n | `test/lint/i18n.py` | Every catalog key exists and is used, language codes, placeholders, plural forms | That a translation is correct |
 | Manifest | `test/lint/manifest.py` | Versions agree with `CHANGELOG.md`, defaults agree with the schema, every setting is read and documented | That a setting works |
 | Docs | `test/lint/docs.py` | Relative links and `#anchors` in Markdown resolve | That a document is true |

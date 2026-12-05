@@ -10,6 +10,8 @@
 - hard-coded-text: user-facing properties get their words from the plugin catalog.
   An argument to a call, such as a setting key in setting("text", ""), is not text.
   Add `// i18n-ignore: <reason>` to a line that must stay as it is (a brand name).
+- qualified-color: Omarchy's colors are read as Commons.Color, with
+  `import qs.Commons as Commons`. Qt 6.12 adds a QtQuick Color type that hides a bare Color.
 """
 import re
 
@@ -27,6 +29,7 @@ STRING = re.compile(r'"((?:[^"\\]|\\.)*)"')
 CALL_ARGUMENT = re.compile(r"[\w)]\(\s*$|,\s*$")
 WORD = re.compile(r"[A-Za-z]{2,}")
 ESCAPE = re.compile(r"\\u[0-9A-Fa-f]{4}|\\x[0-9A-Fa-f]{2}")
+BARE_COLOR = re.compile(r"(?<![\w.])Color\.")
 
 for path in runtime_files(".qml"):
     source = path.read_text()
@@ -49,6 +52,10 @@ for path in runtime_files(".qml"):
     for match in OMARCHY_CATALOG.finditer(code):
         report.fail(path, line_of(code, match.start()),
                     "omarchy-catalog: read strings from the plugin's i18n/ catalog, not Commons.I18n")
+
+    for match in BARE_COLOR.finditer(code):
+        report.fail(path, line_of(code, match.start()),
+                    "qualified-color: use Commons.Color; Qt 6.12's QtQuick Color hides a bare Color")
 
     for number, line in enumerate(code.split("\n"), start=1):
         prop = TEXT_PROPERTY.match(line)

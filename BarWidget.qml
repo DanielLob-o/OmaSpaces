@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "IconRules.js" as IconRules
 
@@ -45,16 +46,16 @@ BarWidget {
   readonly property bool useAppIcons: String(root.setting("iconStyle", "App")).toLowerCase() !== "glyph"
   readonly property int appIconSize: Math.round(Style.font.body * 1.4)
 
-  readonly property color fgColor: root.bar ? root.bar.barForeground : Color.foreground
+  readonly property color fgColor: root.bar ? root.bar.barForeground : Commons.Color.foreground
   readonly property string fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
   readonly property color accentColor: {
-    if (root.accentSource === "Urgent") return Color.urgent
+    if (root.accentSource === "Urgent") return Commons.Color.urgent
     if (root.accentSource === "Foreground") return root.fgColor
-    return Color.accent
+    return Commons.Color.accent
   }
 
   // Call tr() and trn() inside bindings so a language switch re-renders them.
-  readonly property Translations strings: Translations { directory: Qt.resolvedUrl("i18n") }
+  readonly property Commons.Translations strings: Commons.Translations { directory: Qt.resolvedUrl("i18n") }
 
   function tr(key) {
     return root.strings.t(key)
@@ -764,7 +765,7 @@ BarWidget {
 
         radius: root.compact ? Style.space(6) : Style.space(8)
         color: {
-          if (pill.urgent) return Util.alpha(Color.urgent, 0.35)
+          if (pill.urgent) return Util.alpha(Commons.Color.urgent, 0.35)
           if (pill.focused) return Util.alpha(root.accentColor, 0.22)
           return pillHover.hovered ? Util.alpha(root.fgColor, 0.08) : "transparent"
         }
@@ -1063,7 +1064,7 @@ BarWidget {
         leftAlign: true
         iconText: "󰅖"
         text: root.tr("windowMenu.close")
-        foreground: Color.urgent
+        foreground: Commons.Color.urgent
         onClicked: { root.closeWindow(windowMenu.toplevel); root.closePopup("window") }
       }
     }

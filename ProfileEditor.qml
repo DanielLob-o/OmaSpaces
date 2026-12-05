@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Rectangle {
@@ -11,7 +12,7 @@ Rectangle {
 
   signal deleted()
 
-  readonly property color foreground: widget ? widget.fgColor : Color.foreground
+  readonly property color foreground: widget ? widget.fgColor : Commons.Color.foreground
   readonly property color muted: Util.alpha(foreground, 0.6)
   readonly property string fontFamily: widget ? widget.fontFamily : Style.font.family
 
@@ -191,7 +192,7 @@ Rectangle {
         text: editor.tr("editor.delete")
         iconText: "󰆴"
         bordered: true
-        foreground: Color.urgent
+        foreground: Commons.Color.urgent
         onClicked: {
           editor.widget.deleteProfile(editor.profileIndex)
           editor.deleted()
