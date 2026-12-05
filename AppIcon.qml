@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 Item {
   id: icon
@@ -8,7 +9,7 @@ Item {
   property string appClass: ""
   property string title: ""
   property int size: Style.space(18)
-  property color color: widget ? widget.fgColor : Color.foreground
+  property color color: widget ? widget.fgColor : Commons.Color.foreground
 
   readonly property string source: widget && widget.useAppIcons ? widget.appIconSource(icon.appClass) : ""
 

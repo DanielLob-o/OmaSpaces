@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 Item {
   id: chip
@@ -8,7 +9,7 @@ Item {
   property var app: ({})
   property int size: Style.space(22)
 
-  readonly property color foreground: widget ? widget.fgColor : Color.foreground
+  readonly property color foreground: widget ? widget.fgColor : Commons.Color.foreground
 
   implicitWidth: size + Style.space(4)
   implicitHeight: size + Style.space(2)
@@ -25,7 +26,7 @@ Item {
     width: Math.max(height, badge.implicitWidth + Style.space(4))
     height: Style.space(12)
     radius: height / 2
-    color: Color.popups.background
+    color: Commons.Color.popups.background
     border.color: Util.alpha(chip.foreground, 0.35)
     border.width: 1
 
